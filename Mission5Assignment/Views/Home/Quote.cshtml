@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Get a quote";
+}
+<div class="container mt-4" style="max-width: 600px">
+    <h1 class="mb-3">Get a quote</h1>
+    <p class="text-muted">Enter how many hours of ski tutoring you would like and 
+        I'll calculate the total</p>
+    
+    <div class="mb-3">
+        <label for="hours" class="form-label">Hours needed</label>
+        <input id="hours" type="number" class="form-control" placeholder="e.g., 2.5" step="0.5" min="0" />
+        <div id="hoursError" class="text-danger mt-1" style="display:none;">
+            Please enter a positive number of hours.
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="rate" class="form-label">Rate (per hour)</label>
+        <input id="rate" type="text" class="form-control" value="$75.00" readonly />
+    </div>
+
+    <button id="calcBtn" class="btn btn-primary">Calculate Total</button>
+
+    <div class="mt-4">
+        <label for="total" class="form-label">Total</label>
+        <input id="total" type="text" class="form-control" readonly />
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-link">← Back to Home</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/quote.js"></script>
+}
+   
